@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.RobotParts.Common.ButtonMgr;
 import org.firstinspires.ftc.teamcode.RobotParts.Common.Parts;
 import org.firstinspires.ftc.teamcode.RobotParts.Common.TelemetryMgr;
 import org.firstinspires.ftc.teamcode.RobotParts.Common.TelemetryMgr.Category;
+import org.firstinspires.ftc.teamcode.RobotParts.DiscShooter.DSAprilTag;
 import org.firstinspires.ftc.teamcode.RobotParts.DiscShooter.DSMisc;
 import org.firstinspires.ftc.teamcode.RobotParts.DiscShooter.PartsDS;
 import org.firstinspires.ftc.teamcode.Tools.DataTypes.Position;
@@ -35,6 +36,7 @@ public class DiscShooter_with_Position extends LinearOpMode {
       parts.odoRobotOffset = new Position (2.25,0,0);  // if this is inherent to the robot, should it be in PartsDS?
       parts.slamraRobotOffset = new Position(-8,-0.75,0); //new Position(-8,-1,0);
       parts.speedMaximum = 1;
+      DSAprilTag.USE_WEBCAM = true;
 
       settingsOverride();
 
