@@ -28,13 +28,13 @@ public class smSafePark {
                 SB_Intake.action(IntakeActions.SLIDE_RETRACT);
                 SB_Intake.action(IntakeActions.LIFT_RETRACT);
         }
-        if (state == 2) {                 // wait until slide is retracted
-            if (SB_Intake.isSlideInTolerance()) {
+        if (state == 2) {                 // wait until slides are retracted
+            if (SB_Intake.isSlideInTolerance() && SB_Intake.isLiftInTolerance()) {
                 state++;
             }
         }
-        if (state == 3) {                 // wait until lift is retracted
-            if (SB_Intake.isLiftInTolerance()) {
+        if (state == 3) {                 // wait until servos are done moving
+            if (SB_Intake.isSpintakeDone() && SB_Intake.isChuteDone()) {
                 state++;
             }
         }
@@ -53,8 +53,7 @@ public class smSafePark {
     }
 
     public static void stop() {
-        // make it safe?
-//        SB_Intake.action(IntakeActions.SAFE_OUT);
+        // make it safer somehow?
         state = -1;
     }
 
