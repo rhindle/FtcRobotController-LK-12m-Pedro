@@ -109,10 +109,14 @@ public class SB_Intake implements PartsInterface {
    }
 
    public void initialize(){
-      servoSpinner = new ServoSSR(parts.robot.servo0);
-      servoSpintake = new ServoSSR(parts.robot.servo2);
-      servoChute = new ServoSSR(parts.robot.servo4);
-      servoPinch = new ServoSSR(parts.robot.servo1);
+//      servoSpinner = new ServoSSR(parts.robot.servo0);
+//      servoSpintake = new ServoSSR(parts.robot.servo2);
+//      servoChute = new ServoSSR(parts.robot.servo4);
+//      servoPinch = new ServoSSR(parts.robot.servo1);
+      servoSpinner = new ServoSSR(parts.opMode.hardwareMap.get(Servo.class,"servo0"));
+      servoSpintake = new ServoSSR(parts.opMode.hardwareMap.get(Servo.class,"servo2"));
+      servoChute = new ServoSSR(parts.opMode.hardwareMap.get(Servo.class,"servo4"));
+      servoPinch = new ServoSSR(parts.opMode.hardwareMap.get(Servo.class,"servo1"));
       motorSlide = parts.robot.motor0B;
       motorLift = parts.robot.motor1B;
       motorHang = parts.robot.motor2B;
