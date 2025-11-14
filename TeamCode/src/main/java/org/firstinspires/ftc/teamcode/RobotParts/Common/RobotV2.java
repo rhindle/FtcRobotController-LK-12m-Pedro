@@ -55,6 +55,7 @@ public class RobotV2 implements PartsInterface {
     public DistanceSensor sensor2MRight = null;
     public DFR304Range ultraSensor = null;
     public QwiicLEDStickLK qled = null;
+    public static boolean dualHub = true;   // for ZZ opmodes
 
     public IMU sensorIMU        = null;
     public RevHubOrientationOnRobot hubOrientation = new RevHubOrientationOnRobot(
