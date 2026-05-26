@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -48,6 +47,8 @@ public class TurretBot_Test1 extends LinearOpMode {
 
         parts.setup();
         parts.preInit();
+
+        TB_Misc.forza = true;
 
         TelemetryMgr.setDebugLevel(10);
         TelemetryMgr.enableAllCategories();
