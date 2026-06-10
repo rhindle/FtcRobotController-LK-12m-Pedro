@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -10,11 +11,12 @@ import org.firstinspires.ftc.teamcode.RobotParts.Common.TelemetryMgr.Category;
 import org.firstinspires.ftc.teamcode.RobotParts.TurretBot.PartsTB;
 import org.firstinspires.ftc.teamcode.RobotParts.TurretBot.TB_Misc;
 import org.firstinspires.ftc.teamcode.RobotParts.TurretBot.TB_TasksAuto;
+import org.firstinspires.ftc.teamcode.RobotParts.TurretBot.TB_TasksAutoFar;
 import org.firstinspires.ftc.teamcode.RobotParts.TurretBot.TB_Turret;
 import org.firstinspires.ftc.teamcode.Tools.DataTypes.Position;
 
 @TeleOp(name = "TurretBot_AutoTest1", group = "")
-//@Disabled
+@Disabled
 public class TurretBot_AutoTest1 extends LinearOpMode {
 
     public Parts parts;
@@ -45,11 +47,13 @@ public class TurretBot_AutoTest1 extends LinearOpMode {
         parts.speedMaximum = 1;
 
         TB_Misc.setAuto();
-        if (teamBlue) TB_Misc.setAllianceBlue(); else TB_Misc.setAllianceRed();
-        parts.fieldStartPosition = TB_Misc.fieldStartPosition;
-//        parts.pinpoint.pinpointFieldStart = TB_Misc.fieldStartPosition; // not constructed yet
 
         settingsOverride();
+
+        if (teamBlue) TB_Misc.setAllianceBlue(); else TB_Misc.setAllianceRed();
+        if (startNear) TB_Misc.setAutoNear(); else TB_Misc.setAutoFar();
+        parts.fieldStartPosition = TB_Misc.fieldStartPosition;
+//        parts.pinpoint.pinpointFieldStart = TB_Misc.fieldStartPosition; // not constructed yet
 
         parts.setup();
         parts.pinpoint.pinpointFieldStart = TB_Misc.fieldStartPosition;
@@ -86,14 +90,13 @@ public class TurretBot_AutoTest1 extends LinearOpMode {
             sleep(20);
         }
 
-//        if (teamBlue) TB_Misc.setAllianceBlue();
-//        else TB_Misc.setAllianceRed();
-
         parts.preRun();
 
-//        TB_TasksAuto.smAutoTest1.restart();   // get the ball rolling
         TB_Turret.armTurret(false);
         TB_Turret.armSpinner(false);
+
+//        if (startNear) TB_TasksAuto.smAutoNearOrchestrator.restart();
+//        else TB_TasksAutoFar.smAutoFarOrchestrator.restart();
 
         /* Run Loop */
         if (opModeIsActive()) {
@@ -106,5 +109,8 @@ public class TurretBot_AutoTest1 extends LinearOpMode {
     }
 
     public void settingsOverride(){
+        teamBlue = true;
+        startNear = true;
+
     }
 }

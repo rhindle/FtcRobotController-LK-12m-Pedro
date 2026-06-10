@@ -89,7 +89,8 @@ public class TurretBot_Test1 extends LinearOpMode {
 
         // automate things that were manual:
         //   set drive speed to full, arm turret parts, turn on intake
-        TB_Misc.controlsFullSpeed = true;  // driver won't have to press right bumper
+//        TB_Misc.controlsFullSpeed = true;  // driver won't have to press right bumper
+        TB_Misc.fullSpeed(true);    // driver won't have to press right bumper
         TB_Turret.armTurret(true);
         TB_Turret.armSpinner(true);
         TB_Intake.intakeRunning = true;
