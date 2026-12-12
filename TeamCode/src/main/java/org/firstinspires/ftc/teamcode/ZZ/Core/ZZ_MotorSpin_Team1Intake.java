@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-@TeleOp (name="ZZ_MotorSpin", group="Test")
+@TeleOp (name="ZZ_MotorSpin_Team1Intake", group="Test")
 //@Disabled
 public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
 
@@ -155,10 +155,10 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
         reverse[7] = true;
         robot.motorArray[4].setDirection(DcMotorEx.Direction.REVERSE);
         robot.motorArray[7].setDirection(DcMotorEx.Direction.REVERSE);
-        updateTickSettings(4, 6000);
-        updateTickSettings(5, 6000);
-        updateTickSettings(6, 1150);
-        updateTickSettings(7, 1150);
+        updateTickSettings(4, 28.0); //6000
+        updateTickSettings(5, 28.0);
+        updateTickSettings(6, 145.1); // 1150
+        updateTickSettings(7, 145.1);
         live[4] = true;
         live[5] = true;
         live[6] = false;
@@ -262,7 +262,7 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
 
             //pause/unpause individual bindings (needs test!)
             for (int i = 0; i < numMotors; i++) {
-                if (binding[i] != 0 && buttonMgr.getState(1, String.valueOf(binding[i]), ZZ_ButtonMgr.State.wasDoubleTapped)) {
+                if (binding[i] != 0 && buttonMgr.getState(1, String.valueOf(binding[i]), ZZ_ButtonMgr.State.wasHeld)) {
                     if (pauseVel[i] == 0 && live[i]) {
                         pauseVel[i] = newVel[i];
                         live[i] = false;
