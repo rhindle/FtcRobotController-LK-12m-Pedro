@@ -145,42 +145,47 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
 
         //!!!!!!!!!!!!!!!!
         // Special setup overrides for intake tester
-        // motor0B (4) reverse, 6000 rpm type, 1600 rpm default
-        // motor1B (5) forward, 6000 rpm type, 1600 rpm default
-        // motor2B (6) transfer, forward, 1150 rpm type, 600 rpm default
-        // motor3B (7) intake, reverse, 1150 rpm type, 600 rpm default
+        // spin1    motor0B (4) reverse, 6000 rpm type, 1600 rpm default
+        // spin2    motor1B (5) forward, 6000 rpm type, 1600 rpm default
+        // transfer motor2B (6) transfer, forward, 1150 rpm type, 600 rpm default
+        // intake   motor3B (7) intake, reverse, 1150 rpm type, 600 rpm default
+
+        int spin1 = 6;
+        int spin2 = 7;
+        int intake = 4;
+        int transfer = 5;
 
         isPaused = true;
-        reverse[4] = true;
-        reverse[7] = true;
-        robot.motorArray[4].setDirection(DcMotorEx.Direction.REVERSE);
-        robot.motorArray[7].setDirection(DcMotorEx.Direction.REVERSE);
-        updateTickSettings(4, 28.0); //6000
-        updateTickSettings(5, 28.0);
-        updateTickSettings(6, 145.1); // 1150
-        updateTickSettings(7, 145.1);
-        live[4] = true;
-        live[5] = true;
-        live[6] = false;
-        live[7] = false;
-        newRPM[4] = 1600;
-        newRPM[5] = 1600;
-        newRPM[6] = 600;
-        newRPM[7] = 600;
-        newVel[4] = newRPM[4] / spinMultiplier[4];
-        newVel[5] = newRPM[5] / spinMultiplier[5];
-        newVel[6] = newRPM[6] / spinMultiplier[6];
-        newVel[7] = newRPM[7] / spinMultiplier[7];
-        oldVel[4] = 0;
-        oldVel[5] = 0;
-        oldVel[6] = 0;
-        oldVel[7] = 0;
-        pauseVel[6] = newVel[6];
-        pauseVel[7] = newVel[7];
-        binding[4] = 'x';
-        binding[5] = 'x';
-        binding[6] = 'b';
-        binding[7] = 'a';
+        reverse[spin1] = true;
+        reverse[intake] = true;
+        robot.motorArray[spin1].setDirection(DcMotorEx.Direction.REVERSE);
+        robot.motorArray[intake].setDirection(DcMotorEx.Direction.REVERSE);
+        updateTickSettings(spin1, 28.0); //6000
+        updateTickSettings(spin2, 28.0);
+        updateTickSettings(transfer, 145.1); // 1150
+        updateTickSettings(intake, 145.1);
+        live[spin1] = true;
+        live[spin2] = true;
+        live[transfer] = false;
+        live[intake] = false;
+        newRPM[spin1] = 1600;
+        newRPM[spin2] = 1600;
+        newRPM[transfer] = 600;
+        newRPM[intake] = 600;
+        newVel[spin1] = newRPM[spin1] / spinMultiplier[spin1];
+        newVel[spin2] = newRPM[spin2] / spinMultiplier[spin2];
+        newVel[transfer] = newRPM[transfer] / spinMultiplier[transfer];
+        newVel[intake] = newRPM[intake] / spinMultiplier[intake];
+        oldVel[spin1] = 0;
+        oldVel[spin2] = 0;
+        oldVel[transfer] = 0;
+        oldVel[intake] = 0;
+        pauseVel[transfer] = newVel[transfer];
+        pauseVel[intake] = newVel[intake];
+        binding[spin1] = 'x';
+        binding[spin2] = 'x';
+        binding[transfer] = 'b';
+        binding[intake] = 'a';
 
 
         // run until the end of the match (driver presses STOP)
@@ -262,7 +267,7 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
 
             //pause/unpause individual bindings (needs test!)
             for (int i = 0; i < numMotors; i++) {
-                if (binding[i] != 0 && buttonMgr.getState(1, String.valueOf(binding[i]), ZZ_ButtonMgr.State.wasHeld)) {
+                if (binding[i] != 0 && buttonMgr.getState(1, String.valueOf(binding[i]), ZZ_ButtonMgr.State.wasSingleTapped)) {
                     if (pauseVel[i] == 0 && live[i]) {
                         pauseVel[i] = newVel[i];
                         live[i] = false;
