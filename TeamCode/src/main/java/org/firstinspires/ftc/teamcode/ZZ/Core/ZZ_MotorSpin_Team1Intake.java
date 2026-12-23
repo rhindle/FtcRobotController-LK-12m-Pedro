@@ -51,7 +51,7 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
         tickChoice = findTickIndex(defaultTicks);
 
         //!!!!!!!!!!!!!!!!!!
-        robot.zz_spinPID = true;  // default for this new opmode
+        robot.zz_spinPID = false;  // default for this new opmode
 
         // Wait for the opMode to be "started" and allow configuration changes
         while (!isStarted()) {
@@ -160,6 +160,8 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
         reverse[intake] = true;
         robot.motorArray[spin1].setDirection(DcMotorEx.Direction.REVERSE);
         robot.motorArray[intake].setDirection(DcMotorEx.Direction.REVERSE);
+        robot.motorArray[spin1].setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, launchSpinPID);
+        robot.motorArray[spin2].setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, launchSpinPID);
         updateTickSettings(spin1, 28.0); //6000
         updateTickSettings(spin2, 28.0);
         updateTickSettings(transfer, 145.1); // 1150
