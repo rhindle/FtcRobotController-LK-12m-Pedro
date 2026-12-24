@@ -122,8 +122,8 @@ public class PartsBB1 extends Parts {
         positionMgr.initialize();
         if (useSlamra) slamra.initialize();
         if (useLimeLight) BB1_LL.initialize();
-        BB1_Intake.initialize();
-        BB1_Turret.initialize();
+//        BB1_Intake.initialize();
+//        BB1_Turret.initialize();
         BB1_Tasks.initialize();
 //        TB_TasksAuto.initialize();  // moved to pre-run
           // init servos here only in autonomous; in teleop, no movement is permitted
@@ -188,8 +188,8 @@ public class PartsBB1 extends Parts {
         userDrive.runLoop();
         autoDrive.runLoop();
         drivetrain.runLoop();
-        BB1_Intake.runLoop();
-        BB1_Turret.runLoop();
+//        BB1_Intake.runLoop();
+//        BB1_Turret.runLoop();
         StateMachine.runLoop();
 
         addTelemetryLoopEnd();
@@ -218,8 +218,8 @@ public class PartsBB1 extends Parts {
         autoDrive.runLoop();
         autoDrive.extra();  // for the LED show
         drivetrain.runLoop();
-        BB1_Intake.runLoop();
-        BB1_Turret.runLoop();
+//        BB1_Intake.runLoop();
+//        BB1_Turret.runLoop();
         StateMachine.runLoop();
 
         addTelemetryLoopEnd();

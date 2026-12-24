@@ -150,10 +150,10 @@ public class ZZ_MotorSpin_Team1Intake extends LinearOpMode {
         // transfer motor2B (6) transfer, forward, 1150 rpm type, 600 rpm default
         // intake   motor3B (7) intake, reverse, 1150 rpm type, 600 rpm default
 
-        int spin1 = 6;
-        int spin2 = 7;
-        int intake = 4;
-        int transfer = 5;
+        int spin1 = 6;    // 2a
+        int spin2 = 7;    // 3a
+        int intake = 4;   // 0a
+        int transfer = 5; // 1a
 
         isPaused = true;
         reverse[spin1] = true;
