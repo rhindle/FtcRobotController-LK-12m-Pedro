@@ -10,18 +10,17 @@ import org.firstinspires.ftc.teamcode.RobotParts.Common.TelemetryMgr.Category;
 import org.firstinspires.ftc.teamcode.RobotParts.BuzzBot1.PartsBB1;
 import org.firstinspires.ftc.teamcode.RobotParts.BuzzBot1.BB1_Intake;
 import org.firstinspires.ftc.teamcode.RobotParts.BuzzBot1.BB1_Misc;
-import org.firstinspires.ftc.teamcode.RobotParts.BuzzBot1.BB1_Tasks;
 import org.firstinspires.ftc.teamcode.RobotParts.BuzzBot1.BB1_Turret;
 import org.firstinspires.ftc.teamcode.Tools.DataTypes.Position;
 
-@TeleOp(name = "1 BuzzBot Auto Alliance", group = "14273")
+@TeleOp(name = "0 BuzzBot Auto Alliance", group = "14273")
 //@Disabled
 public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 
     public Parts parts;
 
-//    boolean teamBlue = false;
-    boolean teamBlue = BB1_Misc.isAllianceBlue();
+//    boolean teamRed = false;
+    boolean teamRed = BB1_Misc.isAllianceRed();
 
     @Override
     public void runOpMode() {
@@ -30,7 +29,7 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 
         parts.useODO = false;
         parts.usePinpoint = true;
-        parts.useLimeLight = true; //false
+        parts.useLimeLight = false; //true; //false
         parts.useIMU = false;
         parts.useSlamra = false;
         parts.useNeoMatrix = false;
@@ -48,7 +47,7 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 //        DSAprilTag.USE_WEBCAM = true;
         parts.useForzaControls = true;
         BB1_Misc.modeDemo = false;
-        BB1_Misc.useLedLightShow = true;
+        BB1_Misc.useLedLightShow = false;
 
         BB1_Misc.setTeleOp();
 
@@ -68,14 +67,14 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
         while (!isStarted()) {
             TelemetryMgr.message(Category.MANDATORY, "Press Play to start");
             TelemetryMgr.message(Category.MANDATORY, "Heading", (parts.positionMgr.headingOnly==null) ? "(null)" : parts.positionMgr.headingOnly.toString(2));
-            TelemetryMgr.message(Category.MANDATORY, "(Press UP) Team", teamBlue ? "Blue" : "Red");
+            TelemetryMgr.message(Category.MANDATORY, "(Press UP) Team", teamRed ? "Blue" : "Red");
             TelemetryMgr.message(Category.MANDATORY, "(Press X) Drive",  parts.useForzaControls ? "Forza" : "Arcade");
             TelemetryMgr.message(Category.MANDATORY, "(Press B) SlowShoot", BB1_Turret.slowForTest ? "True" : "False");
             TelemetryMgr.message(Category.MANDATORY, "(Press DOWN) Center Position");
             parts.initLoop();
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.dpad_up, ButtonMgr.State.wasTapped)) {
-                teamBlue = !teamBlue;
-                if (teamBlue) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
+                teamRed = !teamRed;
+                if (teamRed) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
             }
             if (parts.buttonMgr.getState(1, ButtonMgr.Buttons.x, ButtonMgr.State.wasPressed))
                 parts.useForzaControls = !parts.useForzaControls;
@@ -87,19 +86,18 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
             sleep(20);
         }
 
-        if (teamBlue) BB1_Misc.setAllianceBlue();
+        if (teamRed) BB1_Misc.setAllianceBlue();
         else BB1_Misc.setAllianceRed();
 
         parts.preRun();
 
         // automate things that were manual:
         //   set drive speed to full, arm turret parts, turn on intake
-//        BB1_Misc.controlsFullSpeed = true;  // driver won't have to press right bumper
         if (!BB1_Misc.modeDemo) BB1_Misc.fullSpeed(true);    // driver won't have to press right bumper
-        BB1_Turret.armTurret(true);
-        BB1_Turret.armSpinner(true);
-        BB1_Intake.intakeRunning = true;
-        BB1_Tasks.smIntakeOn.restart();
+        BB1_Turret.armTurret(false);
+        BB1_Turret.armSpinner(false);
+        BB1_Intake.intakeRunning = false;
+//        BB1_Tasks.smIntakeOn.restart();
 
         /* Run Loop */
         if (opModeIsActive()) {
@@ -113,8 +111,8 @@ public class BuzzBot_TeleOp_AutoAlliance extends LinearOpMode {
 
     public void settingsOverride() {
         // team color?  better to hold from autonomous?
-//        teamBlue = true;
-//        if (teamBlue) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
+//        teamRed = true;
+//        if (teamRed) BB1_Misc.setAllianceBlue(); else BB1_Misc.setAllianceRed();
     }
 
     public void settingsOverrideParts() {

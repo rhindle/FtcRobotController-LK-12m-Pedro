@@ -44,7 +44,7 @@ public class BB1_Tasks {
         task.addRunOnce(() -> BB1_Turret.pauseTurret(true));  // todo: see if this works well
         task.addRunOnce(BB1_Intake::transferOff);
         task.addRunOnce(BB1_Intake::gateClose);
-        task.addWaitFor(() -> BB1_Intake.servoGateL.isDone() && BB1_Intake.servoGateR.isDone());
+        task.addWaitFor(() -> BB1_Intake.servoGate.isDone()); // && BB1_Intake.servoGateR.isDone());
         task.addRunOnce(BB1_Intake::intakeOn);
         task.addRunOnce(() -> smIntakeAutoStop.restart());  // throws a null with :: notation
 
@@ -78,7 +78,7 @@ public class BB1_Tasks {
         });
         task.addRunOnce(() -> BB1_Turret.pauseTurret(false));
         task.addYield();  // this break should allow the turret to be repositioned
-        task.addWaitFor(BB1_Turret.servoTurretR::isDone);
+        task.addWaitFor(BB1_Turret.servoTurret::isDone);
         task.addDelayOf(250);  //doesn't seem to wait long enough
 
         smLaunch = new StateMachine("launch");
@@ -88,7 +88,7 @@ public class BB1_Tasks {
         task.addRunOnce(smUnpauseTurret::restartNoStop);
         task.addRunOnce(BB1_Intake::intakeOff);
         task.addRunOnce(BB1_Intake::gateOpen);
-        task.addWaitFor(() -> BB1_Intake.servoGateL.isDone() && BB1_Intake.servoGateR.isDone());
+        task.addWaitFor(() -> BB1_Intake.servoGate.isDone()); // && BB1_Intake.servoGateR.isDone());
         task.addWaitFor(smUnpauseTurret::isDone);
         task.addRunOnce(BB1_Intake::transferOn);
         // here we need a timer or sensor to determine when to turn this off
@@ -151,37 +151,37 @@ public class BB1_Tasks {
         task.setGroups("intake", "transfer");  // will be killed by
         task.setAutoRestart(false);
         task.addRunOnce(() -> {
-            BB1_Intake.servoGateL.setPosition(0.5);
-            BB1_Intake.servoGateR.setPosition(0.5);
-            BB1_Turret.servoHood.setPosition(0.5);
-            BB1_Turret.servoTurretL.setPosition(0.55);
-            BB1_Turret.servoTurretR.setPosition(0.55);
+            BB1_Intake.servoGate.setPosition(0.5);
+//            BB1_Intake.servoGateR.setPosition(0.5);
+//            BB1_Turret.servoHood.setPosition(0.5);
+            BB1_Turret.servoTurret.setPosition(0.55);
+//            BB1_Turret.servoTurretR.setPosition(0.55);
             BB1_Turret.servoLedTurret.setPosition(BB1_Misc.rgbIndicatorColor.Red.color);
             BB1_Turret.servoLedLL.setPosition(BB1_Misc.rgbIndicatorColor.Red.color);
         });
         task.addDelayOf(500);
         task.addRunOnce(() -> {
             BB1_Intake.gateOpen();
-            BB1_Turret.servoHood.setPosition(0.02);
-            BB1_Turret.servoTurretL.setPosition(0.45);
-            BB1_Turret.servoTurretR.setPosition(0.45);
+//            BB1_Turret.servoHood.setPosition(0.02);
+            BB1_Turret.servoTurret.setPosition(0.45);
+//            BB1_Turret.servoTurretR.setPosition(0.45);
             BB1_Turret.servoLedTurret.setPosition(BB1_Misc.rgbIndicatorColor.Green.color);
             BB1_Turret.servoLedLL.setPosition(BB1_Misc.rgbIndicatorColor.Green.color);
         });
         task.addDelayOf(500);
         task.addRunOnce(() -> {
             BB1_Intake.gateClose();
-            BB1_Turret.servoHood.setPosition(0.25);
-            BB1_Turret.servoTurretL.setPosition(0.5);
-            BB1_Turret.servoTurretR.setPosition(0.5);
+//            BB1_Turret.servoHood.setPosition(0.25);
+            BB1_Turret.servoTurret.setPosition(0.5);
+//            BB1_Turret.servoTurretR.setPosition(0.5);
             BB1_Turret.armTurret(false);
             BB1_Turret.servoLedTurret.setPosition(BB1_Misc.rgbIndicatorColor.Off.color);
             BB1_Turret.servoLedLL.setPosition(BB1_Misc.rgbIndicatorColor.Off.color);
         });
         task.addRunOnce(() -> {
-            BB1_Turret.turretLPosSetting[0] = BB1_Turret.servoTurretL.getPosition();
-            BB1_Turret.turretRPosSetting[0] = BB1_Turret.servoTurretR.getPosition();
-            BB1_Turret.hoodPosSetting[0] = BB1_Turret.servoHood.getPosition();
+            BB1_Turret.turretPosSetting[0] = BB1_Turret.servoTurret.getPosition();
+//            BB1_Turret.turretRPosSetting[0] = BB1_Turret.servoTurretR.getPosition();
+//            BB1_Turret.hoodPosSetting[0] = BB1_Turret.servoHood.getPosition();
             BB1_Turret.spinner1VelocitySetting[0] = 0;
             BB1_Turret.spinner2VelocitySetting[0] = 0;
             BB1_Turret.LEDSettingTurret[0] = 0;

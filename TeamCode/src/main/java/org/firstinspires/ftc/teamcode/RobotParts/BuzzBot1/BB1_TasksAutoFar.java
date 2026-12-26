@@ -76,7 +76,7 @@ public class BB1_TasksAutoFar {
         // runs them all and can adjust for time remaining, etc.
         // Do not give the orchestrator task the same group name or it will be stopped by the subtasks.
 
-//        public static final Position fieldStartPositionBlueFar  = new Position(63, -16, 180);  // todo: update this
+//        public static final Position fieldStartPositionRedAudience  = new Position(63, -16, 180);  // todo: update this
         Position p_center                   = BB1_Misc.redOrBlue(0,0,180);
         Position p_farShoot180              = BB1_Misc.redOrBlue(60, -12, 180);
         Position p_farShoot90               = BB1_Misc.redOrBlue(60, -15, -90);  //-12

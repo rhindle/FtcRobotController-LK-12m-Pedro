@@ -14,26 +14,35 @@ public class BB1_Intake implements PartsInterfaceStatic {
 
    public static Parts parts;
 
-   public static ServoSSR servoGateL;
-   public static ServoSSR servoGateR;
+   public static ServoSSR servoGate;
+//   public static ServoSSR servoGateR;
+   public static ServoSSR servoFlowerL;
+   public static ServoSSR servoFlowerR;
 
    public static DcMotorEx motorIntake;
    public static DcMotorEx motorTransfer;
 
    static String motorIntakeName = "motor0B";
    static String motorTransferName = "motor1B";
-   static String servoGateLName = "servo0B";
-   static String servoGateRName = "servo1B";
+   static String servoGateName = "servo0B";
+//   static String servoGateRName = "servo1B";
+   static String servoFlowerLName = "servo1";
+   static String servoFlowerRName = "servo2";
 
-   static final double servoGateLOpen = 1;
-   static final double servoGateLClosed = 0;
-   static final double servoGateROpen = 1;
-   static final double servoGateRClosed = 0;
+   static final double servoGateOpen = 1;
+   static final double servoGateClosed = 0;
+//   static final double servoGateROpen = 1;
+//   static final double servoGateRClosed = 0;
+   static final double servoFlowerLStowed = 0;
+   static final double servoFlowerRStowed = 0;
+   static final double servoFlowerLDeployed = 1;
+   static final double servoFlowerRDeployed = 1;
 
    static final int reverseTicks = 10; //10;
    public static boolean intakeRunning = false;
    public static boolean transferRunning = false;
    static boolean gateOpen = false;
+   static boolean flowerStowed = false;
 
    static boolean disableIntakeSensors = false;
    static String sensorBall1Name = "digital0B";
@@ -48,8 +57,10 @@ public class BB1_Intake implements PartsInterfaceStatic {
    }
 
    public static void initialize() {
-      servoGateL = new ServoSSR(parts.robotV2.getServoByName(servoGateLName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(250);
-      servoGateR = new ServoSSR(parts.robotV2.getServoByName(servoGateRName)).setDirectionSSR(Servo.Direction.REVERSE).setSweepTime(250);
+      servoGate = new ServoSSR(parts.robotV2.getServoByName(servoGateName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(500);
+//      servoGateR = new ServoSSR(parts.robotV2.getServoByName(servoGateRName)).setDirectionSSR(Servo.Direction.REVERSE).setSweepTime(250);
+      servoFlowerL = new ServoSSR(parts.robotV2.getServoByName(servoFlowerLName)).setDirectionSSR(Servo.Direction.FORWARD).setSweepTime(1000);
+      servoFlowerR = new ServoSSR(parts.robotV2.getServoByName(servoFlowerRName)).setDirectionSSR(Servo.Direction.REVERSE).setSweepTime(1000);
 
       motorIntake = parts.robotV2.getMotorByName(motorIntakeName);
       motorTransfer = parts.robotV2.getMotorByName(motorTransferName);
@@ -69,7 +80,7 @@ public class BB1_Intake implements PartsInterfaceStatic {
       sensorBall2.setMode(DigitalChannel.Mode.INPUT);
       sensorBall3.setMode(DigitalChannel.Mode.INPUT);
 
-      disableIntakeSensors = false;
+      disableIntakeSensors = true;  //false;
 
    }
 
@@ -106,8 +117,22 @@ public class BB1_Intake implements PartsInterfaceStatic {
    public static void stop() {
       StateMachine.stopGroups("intake", "transfer");
       intakeOff();
-      servoGateL.disable();
-      servoGateR.disable();
+      servoGate.disable();
+      servoFlowerL.disable();
+      servoFlowerR.disable();
+//      servoGateR.disable();
+   }
+
+   public static void flowerStow() {
+      flowerStowed = true;
+      servoFlowerL.setPosition(servoFlowerLStowed);
+      servoFlowerR.setPosition(servoFlowerRStowed);
+   }
+
+   public static void flowerDeploy() {
+      flowerStowed = false;
+      servoFlowerL.setPosition(servoFlowerLDeployed);
+      servoFlowerR.setPosition(servoFlowerRDeployed);
    }
 
    public static void intakeOn() {
@@ -148,14 +173,14 @@ public class BB1_Intake implements PartsInterfaceStatic {
 
    public static void gateOpen() {
       gateOpen = true;
-      servoGateL.setPosition(servoGateLOpen);
-      servoGateR.setPosition(servoGateROpen);
+      servoGate.setPosition(servoGateOpen);
+//      servoGateR.setPosition(servoGateROpen);
    }
 
    public static void gateClose() {
       gateOpen = false;
-      servoGateL.setPosition(servoGateLClosed);
-      servoGateR.setPosition(servoGateRClosed);
+      servoGate.setPosition(servoGateClosed);
+//      servoGateR.setPosition(servoGateRClosed);
    }
 
    public static void readSensors() {

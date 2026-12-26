@@ -21,17 +21,17 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    public static StateMachine smRoundRobin;
 
-   public static ServoSSR servoHood;
-   public static ServoSSR servoTurretL;
-   public static ServoSSR servoTurretR;
+//   public static ServoSSR servoHood;
+   public static ServoSSR servoTurret;
+//   public static ServoSSR servoTurretR;
    public static ServoSSR servoLedTurret;
    public static ServoSSR servoLedLL;
 
-   public static double servoTurretLOffset = 0.0;
-   public static double servoTurretROffset = 0.0;
+   public static double servoTurretOffset = 0.0;
+//   public static double servoTurretROffset = 0.0;
 
-   public static double turretSweepRangeL = 110;
-   public static double turretSweepRangeR = 110;
+   public static double turretSweepRange = 180;
+//   public static double turretSweepRangeR = 110;
    public static double turretTurn90 = -0.33;  //todo: measure this
    public static double turret1Degree = turretTurn90 / 90;
 
@@ -40,16 +40,16 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    static String motorSpin1Name = "motor2B";
    static String motorSpin2Name = "motor3B";
-   static String servoHoodName = "servo2B";
-   static String servoTurretLName = "servo5";
-   static String servoTurretRName = "servo5B";
+//   static String servoHoodName = "servo2B";
+   static String servoTurretName = "servo5";
+//   static String servoTurretRName = "servo5B";
    static String servoLedTurretName = "servo3B";
    static String servoLedLLName = "servo0";
 
    static double spinTicks = 28.0;
    static int spinMotorRPM = 6000;
 
-   static double servoHoodPos = 0.5;
+//   static double servoHoodPos = 0.5;
    public static double turretAngle;
    static double turretPos;
    static double spinnerTargetSpeed = 1500;
@@ -80,9 +80,9 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    public static int roundRobin = 0;
    public static int roundRobinLoop = 0;
-   public static double[] hoodPosSetting = {0, 0};
-   public static double[] turretLPosSetting = {0, 0};
-   public static double[] turretRPosSetting = {0, 0};
+//   public static double[] hoodPosSetting = {0, 0};
+   public static double[] turretPosSetting = {0, 0};
+//   public static double[] turretRPosSetting = {0, 0};
    public static double[] spinner1VelocitySetting = {0, 0};
    public static double[] spinner2VelocitySetting = {0, 0};
    public static double[] LEDSettingTurret = {0, 0};
@@ -93,17 +93,17 @@ public class BB1_Turret implements PartsInterfaceStatic {
    }
 
    public static void initialize(){
-      servoHood = new ServoSSR(parts.robotV2.getServoByName(servoHoodName))
+//      servoHood = new ServoSSR(parts.robotV2.getServoByName(servoHoodName))
+//              .setDirectionSSR(Servo.Direction.FORWARD)
+//              .setSweepTime(1200);
+      servoTurret = new ServoSSR(parts.robotV2.getServoByName(servoTurretName))
               .setDirectionSSR(Servo.Direction.FORWARD)
-              .setSweepTime(1200);
-      servoTurretL = new ServoSSR(parts.robotV2.getServoByName(servoTurretLName))
-              .setDirectionSSR(Servo.Direction.FORWARD)
-              .setOffset(servoTurretLOffset)
+              .setOffset(servoTurretOffset)
               .setSweepTime(1500);
-      servoTurretR = new ServoSSR(parts.robotV2.getServoByName(servoTurretRName))
-              .setDirectionSSR(Servo.Direction.FORWARD)
-              .setOffset(servoTurretROffset)
-              .setSweepTime(1500);
+//      servoTurretR = new ServoSSR(parts.robotV2.getServoByName(servoTurretRName))
+//              .setDirectionSSR(Servo.Direction.FORWARD)
+//              .setOffset(servoTurretROffset)
+//              .setSweepTime(1500);
       servoLedTurret = new ServoSSR(parts.robotV2.getServoByName(servoLedTurretName));
       servoLedLL = new ServoSSR(parts.robotV2.getServoByName(servoLedLLName));
 
@@ -115,7 +115,7 @@ public class BB1_Turret implements PartsInterfaceStatic {
       motorSpin1.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
       motorSpin2.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
       motorSpin1.setDirection(DcMotorEx.Direction.REVERSE);
-      motorSpin2.setDirection(DcMotorEx.Direction.REVERSE);
+      motorSpin2.setDirection(DcMotorEx.Direction.FORWARD);
       motorSpin1.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, spinnerPID);
       motorSpin2.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, spinnerPID);
 
@@ -135,29 +135,32 @@ public class BB1_Turret implements PartsInterfaceStatic {
    @SuppressLint("DefaultLocale")
    public static void runLoop() {
 
+      // decide whether target should be updated based on current position
+      updateTargetLocation();
+
       // update internal target vector
       targetVector = getTargetVector(BB1_Misc.targetCurrent);
 
       // update turret position
       if (turretArmed && !turretPaused) {
          turretAngle = getTurretAngle(BB1_Misc.targetCurrent);
-         turretOutOfRange = turretAngle > turretSweepRangeL || turretAngle < -turretSweepRangeR;
+         turretOutOfRange = turretAngle > turretSweepRange || turretAngle < -turretSweepRange;
          turretPos = getTurretValueFromAngle(turretAngle);
          if (!Double.isNaN(turretPos)) {  //todo: Does this prevent the error on 5/23/2026? If so, how does this become NaN?
 //            servoTurretL.setPosition(turretPos);
 //            servoTurretR.setPosition(turretPos);
-            turretLPosSetting[0] = turretPos;
-            turretRPosSetting[0] = turretPos;
+            turretPosSetting[0] = turretPos;
+//            turretRPosSetting[0] = turretPos;
          }
       }
 
-      // update hood
-      if (turretArmed) {
-         double hoodPos = calcHoodForDistance(targetVector.distance);
-//         servoHood.setPosition(hoodPos);
-         hoodPosSetting[0] = hoodPos;
-         servoHoodPos = hoodPos;
-      }
+//      // update hood
+//      if (turretArmed) {
+//         double hoodPos = calcHoodForDistance(targetVector.distance);
+////         servoHood.setPosition(hoodPos);
+//         hoodPosSetting[0] = hoodPos;
+//         servoHoodPos = hoodPos;
+//      }
 
       // update spinner
       if (spinnerArmed) {
@@ -178,7 +181,7 @@ public class BB1_Turret implements PartsInterfaceStatic {
 //         servoLedTurret.setPosition(TB_Misc.rgbIndicatorColor.Red.color);
          LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Red.color;
       }
-      else if (isSpinnerInToleranceV2() && servoHood.isDone() && servoTurretL.isDone()) {
+      else if (isSpinnerInToleranceV2() /* && servoHood.isDone() */ && servoTurret.isDone()) {
 //         servoLedTurret.setPosition(TB_Misc.rgbIndicatorColor.Green.color);
          LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Green.color;
       }
@@ -197,7 +200,15 @@ public class BB1_Turret implements PartsInterfaceStatic {
               String.format("%05d", getSpinnerRPM()) + " (" +
               String.format("%05d", (int)spinnerTargetSpeed) + ") (" +
               String.format("%05d", (int)spinnerManualSpeed) +")");
-      TelemetryMgr.message(TelemetryMgr.Category.TB_TURRET, "Hood Pos", servoHoodPos);
+//      TelemetryMgr.message(TelemetryMgr.Category.TB_TURRET, "Hood Pos", servoHoodPos);
+   }
+
+   static void updateTargetLocation() {
+      // don't change if no position
+      if (parts.positionMgr.noPosition()) return;
+      // change target if crossing the 12 inch line
+      if (parts.positionMgr.robotPosition.X > 12 && !BB1_Misc.isTargetAudience()) BB1_Misc.setTargetAudience();
+      if (parts.positionMgr.robotPosition.X < -12 && BB1_Misc.isTargetAudience()) BB1_Misc.setTargetFar();
    }
 
    public static void roundRobinSetting() {
@@ -211,27 +222,27 @@ public class BB1_Turret implements PartsInterfaceStatic {
             if (LEDSettingTurret[0] != LEDSettingTurret[1]) {
                LEDSettingTurret[1] = LEDSettingTurret[0];
                servoLedTurret.setPosition(LEDSettingTurret[0]);
-            } else roundRobin++;
+            } else roundRobin=3; //++;
          }
-         if (roundRobin == 2) {
-            if (hoodPosSetting[0] != hoodPosSetting[1]) {
-               hoodPosSetting[1] = hoodPosSetting[0];
-               servoHood.setPosition(hoodPosSetting[0]);
-            } else roundRobin++;
-         }
+//         if (roundRobin == 2) {
+//            if (hoodPosSetting[0] != hoodPosSetting[1]) {
+//               hoodPosSetting[1] = hoodPosSetting[0];
+//               servoHood.setPosition(hoodPosSetting[0]);
+//            } else roundRobin++;
+//         }
          if (roundRobin == 3) {
-            if (turretLPosSetting[0] != turretLPosSetting[1]) {
-               turretLPosSetting[1] = turretLPosSetting[0];
-               servoTurretL.setPosition(turretLPosSetting[0]);
+            if (turretPosSetting[0] != turretPosSetting[1]) {
+               turretPosSetting[1] = turretPosSetting[0];
+               servoTurret.setPosition(turretPosSetting[0]);
                roundRobin++;  // the servos sound bad when set separately (the 10-20ms is apparently too much)
-            } else roundRobin++;
+            } else roundRobin=5; //++;
          }
-         if (roundRobin == 4) {
-            if (turretRPosSetting[0] != turretRPosSetting[1]) {
-               turretRPosSetting[1] = turretRPosSetting[0];
-               servoTurretR.setPosition(turretRPosSetting[0]);
-            } else roundRobin++;
-         }
+//         if (roundRobin == 4) {
+//            if (turretRPosSetting[0] != turretRPosSetting[1]) {
+//               turretRPosSetting[1] = turretRPosSetting[0];
+//               servoTurretR.setPosition(turretRPosSetting[0]);
+//            } else roundRobin++;
+//         }
          if (roundRobin == 5) {
             if (spinner1VelocitySetting[0] != spinner1VelocitySetting[1]) {
                spinner1VelocitySetting[1] = spinner1VelocitySetting[0];
@@ -258,9 +269,9 @@ public class BB1_Turret implements PartsInterfaceStatic {
       StateMachine.stopGroups("spinner");
       motorSpin1.setPower(0);
       motorSpin2.setPower(0);
-      servoHood.disable();
-      servoTurretL.disable();
-      servoTurretR.disable();
+//      servoHood.disable();
+      servoTurret.disable();
+//      servoTurretR.disable();
       turretArmed = false;
       spinnerArmed = false;
 
@@ -268,9 +279,9 @@ public class BB1_Turret implements PartsInterfaceStatic {
       spinner2VelocitySetting[0] = 0;
       spinner1VelocitySetting[1] = spinner1VelocitySetting[0];
       spinner2VelocitySetting[1] = spinner2VelocitySetting[0];
-      hoodPosSetting[1] = hoodPosSetting[0];
-      turretLPosSetting[1] = turretLPosSetting[0];
-      turretRPosSetting[1] = turretRPosSetting[0];
+//      hoodPosSetting[1] = hoodPosSetting[0];
+      turretPosSetting[1] = turretPosSetting[0];
+//      turretRPosSetting[1] = turretRPosSetting[0];
    }
 
    public static void armTurret(boolean arm) {
@@ -278,8 +289,8 @@ public class BB1_Turret implements PartsInterfaceStatic {
       if (!turretArmed) {
 //         servoTurretL.setPosition(0.5);
 //         servoTurretR.setPosition(0.5);
-         turretLPosSetting[0] = 0.5;
-         turretRPosSetting[0] = 0.5;
+         turretPosSetting[0] = 0.5;
+//         turretRPosSetting[0] = 0.5;
          LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Off.color;
       } else {
          turretPaused = false;
@@ -293,8 +304,8 @@ public class BB1_Turret implements PartsInterfaceStatic {
       if (pause) {
 //         servoTurretL.setPosition(0.5);
 //         servoTurretR.setPosition(0.5);
-         turretLPosSetting[0] = 0.5;
-         turretRPosSetting[0] = 0.5;
+         turretPosSetting[0] = 0.5;
+//         turretRPosSetting[0] = 0.5;
          LEDSettingTurret[0] = BB1_Misc.rgbIndicatorColor.Off.color;
       }
    }
@@ -340,12 +351,12 @@ public class BB1_Turret implements PartsInterfaceStatic {
 
    public static double getTurretValueFromAngle(double angle) {
 //      return 0.5 + turret1Degree * Functions.clamp(angle, -turretSweepRangeR, turretSweepRangeL);
-      return Functions.clamp(0.5 + turret1Degree * Functions.clamp(angle, -turretSweepRangeR, turretSweepRangeL),0,1);
+      return Functions.clamp(0.5 + turret1Degree * Functions.clamp(angle, -turretSweepRange, turretSweepRange),0,1);
    }
 
-   public static double calcHoodForDistance(double distance) {
-      return interpolateUsingTable(turretTable, distance, 1);
-   }
+//   public static double calcHoodForDistance(double distance) {
+//      return interpolateUsingTable(turretTable, distance, 1);
+//   }
 
    public static double calcRpmForDistance(double distance) {
       return interpolateUsingTable(turretTable, distance, 2) * (slowForTest ? 0.5 : 1);
@@ -403,10 +414,10 @@ public class BB1_Turret implements PartsInterfaceStatic {
    static public void manualOverride(double distance) {
       armTurret(false);
       armSpinner(false);
-      double hoodPos = calcHoodForDistance(distance);
+//      double hoodPos = calcHoodForDistance(distance);
 //      servoHood.setPosition(hoodPos);
-      hoodPosSetting[0] = hoodPos;
-      servoHoodPos = hoodPos;
+//      hoodPosSetting[0] = hoodPos;
+//      servoHoodPos = hoodPos;
       double spinnerRPM = calcRpmForDistance(distance);
       setSpinnerTargetSpeed(spinnerRPM);
 //      servoLedTurret.setPosition(TB_Misc.rgbIndicatorColor.Blue.color);
@@ -427,25 +438,25 @@ public class BB1_Turret implements PartsInterfaceStatic {
             smRoundRobin.yield();
          }
       });
-      task.addRunOnce( () -> {
-         if (hoodPosSetting[0] != hoodPosSetting[1]) {
-            hoodPosSetting[1] = hoodPosSetting[0];
-            servoHood.setPosition(hoodPosSetting[0]);
-            smRoundRobin.yield();
-         }
-      });
+//      task.addRunOnce( () -> {
+//         if (hoodPosSetting[0] != hoodPosSetting[1]) {
+//            hoodPosSetting[1] = hoodPosSetting[0];
+//            servoHood.setPosition(hoodPosSetting[0]);
+//            smRoundRobin.yield();
+//         }
+//      });
       task.addRunOnce( () -> {
          // the servos sound bad when set separately (the 10-20ms is apparently too much)
-         if (turretLPosSetting[0] != turretLPosSetting[1]) {
-            turretLPosSetting[1] = turretLPosSetting[0];
-            servoTurretL.setPosition(turretLPosSetting[0]);
+         if (turretPosSetting[0] != turretPosSetting[1]) {
+            turretPosSetting[1] = turretPosSetting[0];
+            servoTurret.setPosition(turretPosSetting[0]);
             smRoundRobin.yield();
          }
-         if (turretRPosSetting[0] != turretRPosSetting[1]) {
-            turretRPosSetting[1] = turretRPosSetting[0];
-            servoTurretR.setPosition(turretRPosSetting[0]);
-            smRoundRobin.yield();
-         }
+//         if (turretRPosSetting[0] != turretRPosSetting[1]) {
+//            turretRPosSetting[1] = turretRPosSetting[0];
+//            servoTurretR.setPosition(turretRPosSetting[0]);
+//            smRoundRobin.yield();
+//         }
       });
       task.addRunOnce( () -> {
          if (spinner1VelocitySetting[0] != spinner1VelocitySetting[1]) {

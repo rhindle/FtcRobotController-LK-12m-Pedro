@@ -112,6 +112,13 @@ public class ControlsBB1 extends Controls {
          BB1_Tasks.smLaunch.restart();
       }
 
+      if (buttonMgr.getState(1, Buttons.dpad_up, State.wasTapped)) {
+         //BB1_Intake.flowerStow();
+      }
+      if (buttonMgr.getState(1, Buttons.dpad_down, State.wasTapped)) {
+         //BB1_Intake.flowerDeploy();
+      }
+
       //normal operation
       if (!buttonMgr.getState(2, Buttons.left_bumper, State.isPressed)) {
 
@@ -174,16 +181,16 @@ public class ControlsBB1 extends Controls {
          if (buttonMgr.getState(2, Buttons.dpad_right, State.wasPressed)) {
             BB1_Intake.gateClose();
          }
-         if (buttonMgr.getState(2, Buttons.dpad_up, State.isPressed)) {
-            BB1_Turret.servoHoodPos += BB1_Turret.hoodChange;
-            BB1_Turret.servoHoodPos = Math.max(0, Math.min(1, BB1_Turret.servoHoodPos));
-            BB1_Turret.servoHood.setPosition(BB1_Turret.servoHoodPos);
-         }
-         if (buttonMgr.getState(2, Buttons.dpad_down, State.isPressed)) {
-            BB1_Turret.servoHoodPos -= BB1_Turret.hoodChange;
-            BB1_Turret.servoHoodPos = Math.max(0, Math.min(1, BB1_Turret.servoHoodPos));
-            BB1_Turret.servoHood.setPosition(BB1_Turret.servoHoodPos);
-         }
+//         if (buttonMgr.getState(2, Buttons.dpad_up, State.isPressed)) {
+//            BB1_Turret.servoHoodPos += BB1_Turret.hoodChange;
+//            BB1_Turret.servoHoodPos = Math.max(0, Math.min(1, BB1_Turret.servoHoodPos));
+//            BB1_Turret.servoHood.setPosition(BB1_Turret.servoHoodPos);
+//         }
+//         if (buttonMgr.getState(2, Buttons.dpad_down, State.isPressed)) {
+//            BB1_Turret.servoHoodPos -= BB1_Turret.hoodChange;
+//            BB1_Turret.servoHoodPos = Math.max(0, Math.min(1, BB1_Turret.servoHoodPos));
+//            BB1_Turret.servoHood.setPosition(BB1_Turret.servoHoodPos);
+//         }
          if (buttonMgr.getState(2, Buttons.x, State.isPressed)) {
             // spin up
             StateMachine.stopGroups("spinner");

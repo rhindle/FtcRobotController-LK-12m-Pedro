@@ -9,18 +9,21 @@ public class BB1_Misc {
    /* Public OpMode members. */
    public static Parts parts;
 
-   public static final Position targetRed              = new Position(-70.5, 68, 0.0); //y 70.5
-   public static final Position targetBlue             = new Position(-70.5, -70.5, 0.0);
+   public static final Position targetRedAudience = new Position(12, -12, 0.0); //y 70.5
+   public static final Position targetBlueAudience = new Position(12, 12, 0.0);
+   public static final Position targetRedFar = new Position(-12, -12, 0.0); //y 70.5
+   public static final Position targetBlueFar = new Position(-12, 12, 0.0);
 
    public static double speedSlow = 0.25;
    public static double speedNormal = 0.5;
    public static double speedFast = 1.0;
    public static float speedFactor = (float)speedNormal;  // this is float on purpose so drivedata overload is correct!
 
-   public static final Position fieldStartPositionBlueNear = new Position(-40, -56, 180);
-   public static final Position fieldStartPositionBlueFar  = new Position(63.5, -16, 180);  // todo: update this
-   public static Position fieldStartPositionBlue = fieldStartPositionBlueNear.clone();
-   public static Position fieldStartPosition = fieldStartPositionBlue.clone();
+//   public static final Position fieldStartPositionRedFar = new Position(-40, -56, 180);
+   public static final Position fieldStartPositionRedFar = new Position(-63.5, -16, 0);
+   public static final Position fieldStartPositionRedAudience = new Position(63.5, -16, 180);  // todo: update this
+   public static Position fieldStartPositionRed = fieldStartPositionRedAudience.clone();
+   public static Position fieldStartPosition = fieldStartPositionRed.clone();
 
    public static boolean modeDemo = false;
    public static boolean useLedLightShow = false;
@@ -29,9 +32,9 @@ public class BB1_Misc {
    public static double demoGuestSpeed = 0.5; //0.3;
 
    static boolean modeTeleOp = true;
-   static boolean allianceBlue = true;
-   static boolean autoNear = true;
-   public static Position targetCurrent = targetBlue;
+   static boolean allianceRed = true;
+   static boolean autoAudience = true;
+   public static Position targetCurrent = targetRedAudience;
    public static boolean servosInit = false;
    public static boolean noPosition = true;
    public static boolean controlsFullSpeed = false;
@@ -53,40 +56,61 @@ public class BB1_Misc {
    public static boolean isTeleOp() { return modeTeleOp; }
    public static boolean isAuto() { return !modeTeleOp; }
 
-   public static void setAllianceBlue() {
-      allianceBlue = true; targetCurrent=targetBlue;
-      fieldStartPosition = redOrBlue(fieldStartPositionBlue);
-   }
    public static void setAllianceRed() {
-      allianceBlue = false; targetCurrent=targetRed;
-      fieldStartPosition = redOrBlue(fieldStartPositionBlue);
+      allianceRed = true;
+//      targetCurrent = targetRedAudience;
+      targetCurrent = isAutoAudience() ? targetRedAudience : targetRedFar;
+      fieldStartPosition = redOrBlue(fieldStartPositionRed);
+   }
+   public static void setAllianceBlue() {
+      allianceRed = false;
+//      targetCurrent = targetBlueAudience;
+      targetCurrent = isAutoAudience() ? targetBlueAudience : targetBlueFar;
+      fieldStartPosition = redOrBlue(fieldStartPositionRed);
 
    }
-   public static void setAutoNear() {
-      autoNear = true;
-      fieldStartPositionBlue = fieldStartPositionBlueNear.clone();
-      fieldStartPosition = redOrBlue(fieldStartPositionBlueNear);
+   public static void setAutoAudience() {
+      autoAudience = true;
+      fieldStartPositionRed = fieldStartPositionRedAudience.clone();
+      fieldStartPosition = redOrBlue(fieldStartPositionRedAudience);
+      targetCurrent = isAllianceRed() ? targetRedAudience : targetBlueAudience;
    }
    public static void setAutoFar() {
-      autoNear = false;
-      fieldStartPositionBlue = fieldStartPositionBlueFar.clone();
-      fieldStartPosition = redOrBlue(fieldStartPositionBlueFar);
+      autoAudience = false;
+      fieldStartPositionRed = fieldStartPositionRedFar.clone();
+      fieldStartPosition = redOrBlue(fieldStartPositionRedFar);
+      targetCurrent = isAllianceRed() ? targetRedFar : targetBlueFar;
    }
 
-   public static boolean isAllianceBlue() { return allianceBlue; }
-   public static boolean isAllianceRed() { return !allianceBlue; }
-   public static boolean isAutoNear() { return autoNear; }
+   public static void setTargetAudience() {
+      targetCurrent = isAllianceRed() ? targetRedAudience : targetBlueAudience;
+   }
+   public static void setTargetFar() {
+      targetCurrent = isAllianceRed() ? targetRedFar : targetBlueFar;
+   }
+   public static boolean isTargetAudience() {
+      return targetCurrent == targetRedAudience || targetCurrent == targetBlueAudience;
+   }
+
+   public static boolean isAllianceBlue() { return !allianceRed; }
+   public static boolean isAllianceRed() { return allianceRed; }
+   public static boolean isAutoAudience() { return autoAudience; }
 
    public static Position redOrBlue (double X, double Y, double R) {
       if (BB1_Misc.isAllianceRed()) {
-         return new Position(X, -Y, -R);
+         return new Position(X, Y, R);
       }
       else {
-         return new Position(X, Y, R);
+         // Field is rotationally symmetric, so no need for red/blue except apriltags!
+         // If doing separate red/blue, then x is same, y and angle are reversed.
+         // --However: flowers will then be different!
+         // Need t make a choice in how this will be handled.
+         // --One COA is rotationally symettric, but manipulate the apriltag positions.
+         return new Position(X, -Y, -R);
       }
    }
    public static Position redOrBlue (Position pos) {
-      if (BB1_Misc.isAllianceRed()) {
+      if (!BB1_Misc.isAllianceRed()) {
          return new Position(pos.X, -pos.Y, -pos.R);
       }
       else {
