@@ -72,11 +72,11 @@ public class BB1_Turret implements PartsInterfaceStatic {
    public static int spinnerTolerance = 50; // 75;
    public static int spinnerUndershoot = 100;
 
-   static final double[][] turretTable = {{50, 0.012, 2700},   // distance, hood position, spinner speed
-                                         {75, 0.260, 3000},
-                                         {100, 0.310, 3300},
-                                         {120, 0.32, 3500},
-                                         {140, 0.482, 4000}};
+   static final double[][] turretTable = {{50, 0.012, 1600},   // distance, hood position, spinner speed
+                                         {75, 0.260, 1600},
+                                         {100, 0.310, 1600},
+                                         {120, 0.32, 1600},
+                                         {140, 0.482, 1600}};
 
    public static int roundRobin = 0;
    public static int roundRobinLoop = 0;
